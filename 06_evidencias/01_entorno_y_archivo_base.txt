@@ -1,0 +1,60 @@
+=== FECHA ===
+Fri 29 May 21:44:07 -04 2026
+
+=== RUTA DEL PROYECTO ===
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias
+
+=== SISTEMA ===
+Fedora release 44 (Forty Four)
+Linux fedora 7.0.10-201.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Wed May 27 13:57:41 UTC 2026 x86_64 GNU/Linux
+
+=== JAVA ===
+openjdk version "25.0.3" 2026-04-21
+OpenJDK Runtime Environment (Red_Hat-25.0.3.0.9-1) (build 25.0.3+9)
+OpenJDK 64-Bit Server VM (Red_Hat-25.0.3.0.9-1) (build 25.0.3+9, mixed mode, sharing)
+
+=== DOCKER ===
+Docker version 29.5.2, build 79eb04c
+
+=== DBeaver ===
+DBeaver 26.0.4.202605031623
+
+=== DRAW.IO FLATPAK ===
+
+draw.io - Create and share diagrams
+
+            ID: com.jgraph.drawio.desktop
+           Ref: app/com.jgraph.drawio.desktop/x86_64/stable
+          Arch: x86_64
+        Branch: stable
+       Version: 30.0.2
+       License: Apache-2.0
+        Origin: flathub
+    Collection: org.flathub.Stable
+  Installation: system
+Installed Size: 735.5 MB
+       Runtime: org.freedesktop.Platform/x86_64/25.08
+           Sdk: org.freedesktop.Sdk/x86_64/25.08
+
+        Commit: b08454a684f3894480014006e16f2724961b0ae426439f438a697a4e9693e2da
+        Parent: 2622e448c3564935aec9be339f326739179a43b11674a3f2454ac2ecd5b7c343
+       Subject: Version 30.0.2 (31fbbfc47a18)
+          Date: 2026-05-22 16:26:37 +0000
+
+=== ESTRUCTURA INICIAL ===
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/00_requisitos
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/01_conceptual_chen
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/02_transformacion_logica
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/03_crows_foot
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/04_catalogos_historicos_estados
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/05_oracle_ddl
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/06_evidencias
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/07_documento_final
+/mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/08_scripts_utiles
+
+=== ARCHIVO CHEN BASE ===
+-rw-r--r--. 1 metamari metamari 38K May 29 21:31 /mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/01_conceptual_chen/modelo_conceptual_chen_farmacias.drawio
+
+=== HASH SHA256 DEL CHEN BASE ===
+5f7704430fcf498855774b3ace05fa77caec77402e73ec2acea549c96b3fcb96  /mnt/storage/Documents/Projects/sis306/2026-05-29/farmacias/01_conceptual_chen/modelo_conceptual_chen_farmacias.drawio
