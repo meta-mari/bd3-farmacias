@@ -1,0 +1,55 @@
+=== PASO 12: DICCIONARIO DE DATOS Y TRAZABILIDAD ===
+
+Archivo generado:
+-rw-r--r--. 1 metamari metamari 11K May 30 15:37 07_documento_final/01_diccionario_datos_y_trazabilidad.md
+
+Secciones:
+1:# Diccionario de datos y trazabilidad
+2:## Sistema de registro de farmacias
+4:## 1. Clasificación de tablas
+18:## 2. Diccionario de datos
+20:### 2.1. CIUDAD
+36:### 2.2. DROGA
+47:### 2.3. MEDICAMENTO
+65:### 2.4. PROPIETARIO
+82:### 2.5. FARMACIA
+105:### 2.6. MEDICAMENTO_DROGA
+120:### 2.7. FARMACIA_MEDICAMENTO
+138:### 2.8. HISTORICO_TITULARIDAD_FARMACIA
+162:### 2.9. HISTORICO_PRECIO_MEDICAMENTO
+187:## 3. Reglas de integridad global
+207:## 4. Matriz de trazabilidad de requisitos
+
+Extracto de matriz de trazabilidad:
+## 4. Matriz de trazabilidad de requisitos
+
+| Requisito del enunciado | Implementación |
+|---|---|
+| Registrar farmacias | Tabla FARMACIA |
+| Farmacia con nombre único | FARMACIA.nombre_farmacia + UQ_FARMACIA_NOMBRE |
+| Farmacia con domicilio | FARMACIA.calle, numero, codigo_postal |
+| Farmacia ubicada en una ciudad | FARMACIA.id_ciudad FK a CIUDAD |
+| Una ciudad tiene varias farmacias | Relación CIUDAD 1:N FARMACIA |
+| Ciudad identificada por nombre y provincia | UQ_CIUDAD_NOMBRE_PROV |
+| Ciudad con habitantes y superficie | CIUDAD.cantidad_habitantes, superficie |
+| Farmacia puede tener propietario | FARMACIA.id_propietario_actual nullable |
+| Puede haber farmacias sin propietario | id_propietario_actual permite NULL |
+| Cada propietario tiene solo una farmacia actual | UQ_FARMACIA_PROP_ACTUAL |
+| Propietario con DNI único | PROPIETARIO.dni + UQ_PROPIETARIO_DNI |
+| Domicilio compuesto de propietario | PROPIETARIO.calle, numero, codigo_postal, id_ciudad_domicilio |
+| Farmacia vende varios medicamentos | FARMACIA_MEDICAMENTO |
+| Medicamento se vende en varias farmacias | FARMACIA_MEDICAMENTO |
+| Precio depende de farmacia y medicamento | FARMACIA_MEDICAMENTO.precio_actual |
+| Precio puede variar históricamente | HISTORICO_PRECIO_MEDICAMENTO |
+| Medicamento con id único | MEDICAMENTO.id_medicamento |
+| Medicamento con nombre comercial | MEDICAMENTO.nombre_comercial |
+| Medicamento compuesto por drogas | MEDICAMENTO_DROGA |
+| Droga reutilizable | DROGA + MEDICAMENTO_DROGA |
+| Medicamento complementa a otros | MEDICAMENTO.id_medicamento_complementador |
+| Medicamento complementado por uno solo | FK nullable autorreferenciada |
+| Identificar catálogos | CIUDAD, DROGA, MEDICAMENTO |
+| Identificar históricos | HISTORICO_TITULARIDAD_FARMACIA, HISTORICO_PRECIO_MEDICAMENTO |
+| Diagramas de estado | Archivos PlantUML en 04_catalogos_historicos_estados |
+
+Fecha:
+Sat 30 May 15:37:38 -04 2026
