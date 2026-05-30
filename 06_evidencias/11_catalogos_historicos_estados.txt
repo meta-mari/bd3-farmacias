@@ -1,0 +1,26 @@
+=== PASO 6: CATALOGOS, HISTORICOS Y DIAGRAMAS DE ESTADO ===
+
+Archivos generados:
+total 128K
+-rw-r--r--. 1 metamari metamari 6.0K May 29 23:32 01_catalogos_historicos.md
+-rw-r--r--. 1 metamari metamari  15K May 29 23:33 estado_catalogo_simple.png
+-rw-r--r--. 1 metamari metamari  478 May 29 23:33 estado_catalogo_simple.puml
+-rw-r--r--. 1 metamari metamari 7.3K May 29 23:33 estado_catalogo_simple.svg
+-rw-r--r--. 1 metamari metamari  16K May 29 23:33 estado_historico_precio.png
+-rw-r--r--. 1 metamari metamari  543 May 29 23:33 estado_historico_precio.puml
+-rw-r--r--. 1 metamari metamari 8.0K May 29 23:33 estado_historico_precio.svg
+-rw-r--r--. 1 metamari metamari  16K May 29 23:33 estado_historico_titularidad.png
+-rw-r--r--. 1 metamari metamari  532 May 29 23:33 estado_historico_titularidad.puml
+-rw-r--r--. 1 metamari metamari 7.9K May 29 23:33 estado_historico_titularidad.svg
+-rw-r--r--. 1 metamari metamari  19K May 29 23:33 estado_medicamento.png
+-rw-r--r--. 1 metamari metamari  538 May 29 23:33 estado_medicamento.puml
+-rw-r--r--. 1 metamari metamari 8.8K May 29 23:33 estado_medicamento.svg
+
+Evidencias:
+-rw-r--r--. 1 metamari metamari 15K May 30 14:11 06_evidencias/07_estado_catalogo_simple.png
+-rw-r--r--. 1 metamari metamari 19K May 30 14:11 06_evidencias/08_estado_medicamento.png
+-rw-r--r--. 1 metamari metamari 16K May 30 14:11 06_evidencias/09_estado_historico_titularidad.png
+-rw-r--r--. 1 metamari metamari 16K May 30 14:11 06_evidencias/10_estado_historico_precio.png
+
+Fecha:
+Sat 30 May 14:11:12 -04 2026

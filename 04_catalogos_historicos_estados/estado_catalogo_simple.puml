@@ -1,0 +1,17 @@
+@startuml
+title Ciclo de estado para catálogos simples: CIUDAD y DROGA
+
+[*] --> Registrado : alta de catálogo
+Registrado --> Activo : validación administrativa
+Activo --> Inactivo : baja lógica / desuso
+Inactivo --> Activo : reactivación
+Inactivo --> [*] : depuración controlada
+
+note right of Activo
+Aplica a catálogos de referencia
+como CIUDAD y DROGA.
+El modelo lógico actual no persiste
+una columna estado porque el enunciado
+no exige baja lógica.
+end note
+@enduml

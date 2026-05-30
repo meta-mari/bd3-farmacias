@@ -1,0 +1,17 @@
+@startuml
+title Ciclo de estado del catálogo maestro MEDICAMENTO
+
+[*] --> Registrado : alta del medicamento
+Registrado --> Activo : medicamento disponible
+Activo --> Suspendido : restricción temporal
+Suspendido --> Activo : levantamiento de restricción
+Activo --> Descontinuado : deja de comercializarse
+Suspendido --> Descontinuado : retiro definitivo
+Descontinuado --> [*]
+
+note right of Activo
+MEDICAMENTO funciona como catálogo
+maestro operativo: participa en ventas,
+composición por drogas y complementariedad.
+end note
+@enduml

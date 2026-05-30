@@ -1,0 +1,19 @@
+@startuml
+title Ciclo de estado de HISTORICO_TITULARIDAD_FARMACIA
+
+[*] --> Vigente : insertar titularidad\nfecha_fin_titularidad = NULL
+Vigente --> Cerrado : cambio de propietario\nfecha_fin_titularidad asignada
+Cerrado --> Rectificado : corrección administrativa
+Rectificado --> Cerrado : cierre de corrección
+Cerrado --> [*]
+
+note right of Vigente
+Debe existir como máximo una
+titularidad vigente por farmacia.
+end note
+
+note right of Cerrado
+Un registro cerrado conserva
+el periodo histórico de titularidad.
+end note
+@enduml

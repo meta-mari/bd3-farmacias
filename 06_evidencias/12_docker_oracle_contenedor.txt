@@ -1,0 +1,12 @@
+NAMES                             IMAGE                                          PORTS
+pixivfe                           registry.gitlab.com/pixivfe/pixivfe:latest     127.0.0.1:8085->8282/tcp
+invidious-deploy-invidious-1      local/invidious:master                         127.0.0.1:8081->3000/tcp
+invidious-deploy-companion-1      quay.io/invidious/invidious-companion:latest   127.0.0.1:8282->8282/tcp
+invidious-deploy-invidious-db-1   postgres:14                                    5432/tcp
+homepage                          ghcr.io/gethomepage/homepage:latest            127.0.0.1:8086->3000/tcp
+redlib                            redlib:main                                    127.0.0.1:8082->8080/tcp
+breezewiki                        breezewiki-breezewiki                          10416/tcp, 127.0.0.1:8083->8000/tcp
+mozhi-mozhi-1                     codeberg.org/aryak/mozhi:latest                127.0.0.1:8084->3000/tcp
+searxng-valkey                    valkey/valkey:9-alpine                         6379/tcp
+searxng-core                      searxng/searxng:latest                         127.0.0.1:8080->8080/tcp
+ora19c                            oracle/database:19.3.0-ee                      127.0.0.1:1521->1521/tcp, 127.0.0.1:5500->5500/tcp

@@ -1,0 +1,19 @@
+@startuml
+title Ciclo de estado de HISTORICO_PRECIO_MEDICAMENTO
+
+[*] --> Vigente : insertar precio\nfecha_fin_vigencia = NULL
+Vigente --> Reemplazado : cambio de precio\nfecha_fin_vigencia asignada
+Reemplazado --> Rectificado : corrección administrativa
+Rectificado --> Reemplazado : cierre de corrección
+Reemplazado --> [*]
+
+note right of Vigente
+Debe existir como máximo un precio
+vigente por par farmacia-medicamento.
+end note
+
+note right of Reemplazado
+El registro reemplazado conserva
+el precio anterior y su periodo.
+end note
+@enduml
