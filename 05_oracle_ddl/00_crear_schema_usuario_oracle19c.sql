@@ -1,8 +1,6 @@
 -- ============================================================
 -- Creación de schema/usuario para el proyecto Farmacias
 -- Oracle 19c
--- Ejecutar conectado como SYS o SYSTEM dentro de la PDB correspondiente
--- Ejemplo de PDB: ORCLPDB1, XEPDB1, FREEPDB1
 -- ============================================================
 
 -- Verificar contenedor actual

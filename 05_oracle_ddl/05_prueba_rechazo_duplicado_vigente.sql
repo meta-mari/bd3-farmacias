@@ -1,6 +1,6 @@
 -- ============================================================
 -- Prueba de integridad: rechazo de duplicado vigente
--- Esta sentencia debe fallar con ORA-00001 por el índice único
+-- Esta sentencia debe fallar por el índice único
 -- UX_HT_UNA_TITULARIDAD_VIGENTE.
 -- ============================================================
 

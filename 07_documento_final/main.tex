@@ -1,0 +1,340 @@
+% !TeX program = lualatex
+% Documento final - SIGLAX - Examen Parcial Y
+% Compilar desde 07_documento_final:
+%   lualatex main.tex
+%   lualatex main.tex
+
+\documentclass[stu,12pt,spanish]{apa7}
+
+% Idioma y tipografía
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{fontspec}
+\setmainfont{IBM Plex Serif}
+\setsansfont{IBM Plex Sans}
+\setmonofont{IBM Plex Mono}[Scale=MatchLowercase]
+
+% Diseño y utilidades
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{listings}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  citecolor=black,
+  pdfauthor={X y Y},
+  pdftitle={SIGLAX - Examen Parcial Y}
+}
+
+% Columnas de tablas
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Rutas y código
+\newcommand{\archivo}[1]{\begingroup\small\ttfamily\path{#1}\endgroup}
+
+\lstdefinestyle{sqlstyle}{
+  basicstyle=\scriptsize\ttfamily,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{black!35},
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+\lstset{style=sqlstyle}
+
+% Figuras no flotantes: evita endfloat y saltos inesperados de apa7.
+\captionsetup{font=small, labelfont=bf, justification=centering}
+
+\newcommand{\figuraevidencia}[4][0.72]{%
+  \Needspace{0.28\textheight}%
+  \begin{center}
+    \IfFileExists{#2}{%
+      \includegraphics[width=\linewidth,height=#1\textheight,keepaspectratio]{#2}%
+    }{%
+      \fbox{\parbox{0.88\linewidth}{\centering Archivo pendiente o no encontrado:\\ \archivo{#2}}}%
+    }
+    \captionof{figure}{#3}
+    \label{#4}
+  \end{center}
+}
+
+\newcommand{\figuralandscape}[3]{%
+  \clearpage
+  \begin{landscape}
+  \begin{center}
+    \IfFileExists{#1}{%
+      \includegraphics[width=0.98\linewidth,height=0.82\textheight,keepaspectratio]{#1}%
+    }{%
+      \fbox{\parbox{0.88\linewidth}{\centering Archivo pendiente o no encontrado:\\ \archivo{#1}}}%
+    }
+    \captionof{figure}{#2}
+    \label{#3}
+  \end{center}
+  \end{landscape}
+  \clearpage
+}
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\Large Universidad Mayor Real y Pontificia de San Francisco Xavier de Chuquisaca\\}
+  \vspace{0.4cm}
+  {\large Facultad de Ciencias y Tecnología\\}
+  \vspace{0.4cm}
+  {\large Ingeniería en Ciencias de la Computación\\}
+  \vspace{1.5cm}
+  {\bfseries\Large SIS306 - Examen Parcial 2\\}
+  \vspace{1.2cm}
+  {\large SIS306 - Bases de Datos III\\}
+  \vspace{0.8cm}
+  {\large Docente: Ing. Edgar T. Espinoza Rodríguez\\}
+  \vspace{0.8cm}
+  {\large Estudiantes: Ávila Serrano Christian Ángel, Peñaranda Villarroel Hernán Isaac\\}
+  \vfill
+  {\large Fecha de entrega: Sábado, 30 de Mayo de 2026\\}
+  \vspace*{1cm}
+\end{titlepage}
+
+
+\section{Introducción}
+
+El presente trabajo desarrolla el diseño de una base de datos para un sistema de registro de farmacias. El dominio incluye farmacias ubicadas en ciudades, propietarios, medicamentos, drogas componentes, precios por farmacia y relaciones de complementariedad entre medicamentos. La entrega se organiza siguiendo las fases de diseño conceptual, diseño lógico y diseño físico.
+
+El diseño conceptual se realizó mediante un modelo entidad--relación en notación Chen usando Draw.io. A partir de ese modelo se elaboró la transformación al modelo relacional y el modelo lógico en notación Crow's Foot usando ER/Studio. La implementación física y las pruebas se realizaron sobre Oracle 19c mediante DBeaver, con Oracle ejecutándose en un contenedor Docker. Los diagramas de estado se generaron con PlantUML.
+
+La decisión central del modelo fue separar los datos de referencia o catálogos de los datos históricos. Se modelaron como catálogos las ciudades, drogas y medicamentos; y como históricos la titularidad de farmacias y la evolución de precios por farmacia y medicamento. Este enfoque permite mantener el dato actual disponible para consultas rápidas y, al mismo tiempo, conservar la trazabilidad temporal de los cambios.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Diseñar e implementar un modelo de base de datos para el registro de farmacias, aplicando diseño conceptual en notación Chen, transformación a modelo relacional, diseño lógico en Crow's Foot e implementación física en Oracle 19c.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}[leftmargin=*]
+  \item Identificar entidades, atributos, relaciones, cardinalidades y restricciones del enunciado.
+  \item Elaborar el modelo conceptual ER en notación Chen.
+  \item Transformar el modelo conceptual al modelo relacional lógico.
+  \item Construir el modelo lógico en notación Crow's Foot con claves, relaciones, tipos de datos y obligatoriedad.
+  \item Identificar catálogos, tablas maestras, tablas asociativas y tablas históricas.
+  \item Describir diagramas de estado para catálogos e históricos.
+  \item Implementar el esquema físico en Oracle 19c.
+  \item Validar el comportamiento de los históricos mediante procedimientos, datos de prueba y consultas de control.
+\end{itemize}
+
+\section{Herramientas utilizadas}
+
+\small
+\begin{tabularx}{\textwidth}{P{0.27\textwidth}Y}
+  \toprule
+  \textbf{Herramienta} & \textbf{Uso en el proyecto}                                                      \\
+  \midrule
+  Draw.io              & Elaboración del modelo conceptual ER en notación Chen.                           \\
+  ER/Studio            & Elaboración del modelo lógico/relacional en notación Crow's Foot.                \\
+  PlantUML             & Generación de diagramas de estado para catálogos e históricos.                   \\
+  DBeaver              & Ejecución de scripts SQL, validaciones y capturas de evidencia sobre Oracle 19c. \\
+  Oracle 19c en Docker & Motor de base de datos utilizado para la implementación física y pruebas.        \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+\section{Análisis de requisitos}
+
+El análisis de requisitos identificó cinco entidades conceptuales principales: \textsc{Ciudad}, \textsc{Farmacia}, \textsc{Propietario}, \textsc{Medicamento} y \textsc{Droga}. El enunciado establece que cada farmacia tiene nombre único, domicilio y se ubica en una sola ciudad. Cada ciudad se identifica por nombre y provincia, y contiene información de habitantes y superficie.
+
+El propietario se identifica por DNI y tiene domicilio compuesto. La relación entre farmacia y propietario es opcional desde farmacia, porque pueden existir farmacias sin propietario, y restringida desde propietario, porque un propietario solo puede tener una farmacia actual. Además, se decidió conservar la titularidad histórica para no perder propietarios anteriores.
+
+La relación entre farmacia y medicamento es de muchos a muchos, con el atributo \textit{precio}. Este precio no pertenece exclusivamente a una farmacia ni exclusivamente a un medicamento, sino al par farmacia--medicamento. Por esa razón, en el modelo relacional se materializa como una tabla asociativa con precio actual y se complementa con una tabla histórica de precios.
+
+Los medicamentos se componen de una o varias drogas. En lugar de guardar las drogas como una lista textual dentro de medicamento, se modeló \textsc{Droga} como catálogo y se resolvió la composición mediante una relación muchos a muchos. Finalmente, la relación \textsc{Complementa} se interpretó como recursiva, no simétrica y opcional: un medicamento puede complementar a varios medicamentos, pero cada medicamento puede ser complementado por como máximo un medicamento.
+
+\section{Modelo conceptual en notación Chen}
+
+El modelo conceptual fue elaborado en Draw.io usando notación Chen. En el diagrama se usaron rectángulos para entidades, rombos para relaciones, elipses para atributos, atributos subrayados para identificadores, líneas dobles para participación total y cardinalidad mínima--máxima junto a los conectores.
+
+No se modelaron entidades débiles, porque las entidades principales poseen identificador propio: la ciudad conserva su clave natural compuesta mediante nombre y provincia; la farmacia se identifica conceptualmente por nombre único; el propietario por DNI; el medicamento por su identificador; y la droga por su nombre. Las relaciones históricas se representaron conceptualmente como relaciones con atributos temporales, no como tablas físicas, porque su materialización corresponde al diseño lógico.
+
+\figuralandscape{../01_conceptual_chen/modelo_conceptual_chen_farmacias.png}{Modelo conceptual ER en notación Chen.}{fig:chen}
+
+\section{Transformación al modelo relacional}
+
+La transformación al modelo relacional aplicó las reglas estándar: las entidades fuertes se transformaron en tablas base; las relaciones uno a muchos se resolvieron colocando la clave foránea en el lado muchos; las relaciones muchos a muchos se transformaron en tablas asociativas; y las relaciones históricas con atributos temporales se transformaron en tablas históricas.
+
+Se introdujeron claves técnicas en varias tablas para simplificar referencias. Cuando existía una clave natural relevante, se conservó mediante restricciones de unicidad. Por ejemplo, \textsc{Ciudad} usa \archivo{id_ciudad} como clave primaria técnica, pero mantiene \archivo{UNIQUE(nombre_ciudad, provincia)}. De manera similar, \textsc{Droga} usa \archivo{id_droga}, pero conserva \archivo{UNIQUE(nombre_droga)}.
+
+La relación \textsc{Vende} se transformó en \textsc{Farmacia\_Medicamento}, con clave primaria compuesta por \archivo{id_farmacia} e \archivo{id_medicamento}. La relación \textsc{Se\_Compone\_De} se transformó en \textsc{Medicamento\_Droga}. La relación recursiva \textsc{Complementa} se implementó con una clave foránea autorreferenciada nullable en \textsc{Medicamento}, acompañada de una restricción que evita la autocomplementación directa.
+
+\section{Modelo lógico Crow's Foot}
+
+El modelo lógico en Crow's Foot fue generado en ER/Studio. En este modelo se visualizan las tablas, claves primarias, claves foráneas, relaciones identificativas y no identificativas, cardinalidades y obligatoriedad.
+
+Las tablas \textsc{Farmacia\_Medicamento} y \textsc{Medicamento\_Droga} se presentan como asociativas identificativas, ya que sus claves primarias están compuestas por claves foráneas. Las tablas históricas tienen clave primaria artificial propia, por lo que sus relaciones se representaron como no identificativas. El histórico de precios depende de \textsc{Farmacia\_Medicamento}, porque el precio histórico pertenece al par farmacia--medicamento, no a farmacia y medicamento por separado.
+
+\figuralandscape{../03_crows_foot/01_ddl_importacion_erstudio_oracle11g.jpg}{Modelo lógico relacional en notación Crow's Foot.}{fig:crowsfoot}
+
+\section{Catálogos e históricos}
+
+\subsection{Catálogos}
+
+Se identificaron tres catálogos principales. \textsc{Ciudad} funciona como catálogo geográfico, normalizando nombres de ciudad y provincia. \textsc{Droga} funciona como catálogo farmacológico, evitando listas textuales dentro de medicamento. \textsc{Medicamento} se clasificó como catálogo maestro operativo, porque es una referencia reutilizada por ventas, composición y complementariedad.
+
+\subsection{Históricos}
+
+Se implementaron dos tablas históricas. \textsc{Historico\_Titularidad\_Farmacia} conserva los periodos durante los cuales un propietario fue titular de una farmacia. \textsc{Historico\_Precio\_Medicamento} conserva los precios por periodo para cada par farmacia--medicamento.
+
+El diseño usa un patrón de dato actual más histórico. La tabla \textsc{Farmacia} guarda \archivo{id_propietario_actual}, mientras que \textsc{Historico\_Titularidad\_Farmacia} conserva la secuencia de cambios. De forma equivalente, \textsc{Farmacia\_Medicamento} guarda \archivo{precio_actual}, mientras que \textsc{Historico\_Precio\_Medicamento} conserva la evolución temporal de precios.
+
+\section{Diagramas de estado}
+
+Los diagramas de estado documentan el ciclo administrativo de catálogos e históricos. Para catálogos simples como ciudad y droga se definieron estados de registro, activación, inactivación y reactivación. Para medicamento se describió un ciclo maestro con estados registrado, activo, suspendido y descontinuado. Para los históricos, los estados se derivan de sus fechas de vigencia: un registro con fecha final nula se considera vigente; cuando tiene fecha final, se considera cerrado o reemplazado.
+
+\begin{center}
+  \begin{minipage}{0.48\textwidth}
+    \figuraevidencia[0.33]{../04_catalogos_historicos_estados/estado_catalogo_simple.png}{Estado para catálogos simples.}{fig:estado-catalogo}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \figuraevidencia[0.33]{../04_catalogos_historicos_estados/estado_medicamento.png}{Estado del catálogo maestro Medicamento.}{fig:estado-medicamento}
+  \end{minipage}
+\end{center}
+
+\begin{center}
+  \begin{minipage}{0.48\textwidth}
+    \figuraevidencia[0.33]{../04_catalogos_historicos_estados/estado_historico_titularidad.png}{Estado del histórico de titularidad.}{fig:estado-titularidad}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \figuraevidencia[0.33]{../04_catalogos_historicos_estados/estado_historico_precio.png}{Estado del histórico de precios.}{fig:estado-precio}
+  \end{minipage}
+\end{center}
+
+\section{Diseño físico en Oracle 19c}
+
+La implementación física se realizó sobre Oracle 19c en el schema \textsc{Farmacias\_BD3}. Las claves técnicas se implementaron con \archivo{GENERATED BY DEFAULT AS IDENTITY}. Se definieron restricciones \archivo{PRIMARY KEY}, \archivo{FOREIGN KEY}, \archivo{UNIQUE} y \archivo{CHECK}. También se agregaron índices de apoyo para claves foráneas frecuentes y para reglas de vigencia.
+
+Para garantizar que exista como máximo una titularidad vigente por farmacia y un precio vigente por par farmacia--medicamento, se usaron índices únicos basados en función con \archivo{DECODE}. Esto permite que solo los registros vigentes participen en la unicidad, mientras los registros cerrados no bloquean la existencia de múltiples periodos históricos.
+
+\figuraevidencia[0.58]{../06_evidencias/15_ejecucion_ddl_oracle19c.png}{Ejecución del DDL físico en Oracle 19c.}{fig:ddl}
+\figuraevidencia[0.56]{../06_evidencias/16_validacion_tablas_oracle19c.png}{Validación de tablas creadas.}{fig:tablas}
+\figuraevidencia[0.58]{../06_evidencias/17_validacion_restricciones_indices_oracle19c.png}{Validación de restricciones e índices.}{fig:restricciones}
+
+\section{Procedimientos y validación de históricos}
+
+Se implementaron dos procedimientos PL/SQL para asegurar que las operaciones históricas se ejecuten como una unidad lógica. \archivo{REGISTRAR_TITULARIDAD_FARMACIA} cierra la titularidad vigente anterior, inserta la nueva titularidad vigente y actualiza el propietario actual de la farmacia. \archivo{REGISTRAR_PRECIO_MEDICAMENTO} cierra el precio vigente anterior, inserta el nuevo precio vigente y actualiza el precio actual en la tabla asociativa.
+
+Adicionalmente, se crearon vistas de control para detectar medicamentos sin droga, farmacias sin medicamento, medicamentos no vendidos, inconsistencias entre titularidad actual e histórico vigente, e inconsistencias entre precio actual e histórico vigente.
+
+\figuraevidencia[0.55]{../06_evidencias/19_procedimientos_vistas_control_historico.png}{Procedimientos y vistas de control histórico creados.}{fig:procedimientos}
+\figuraevidencia[0.48]{../06_evidencias/21_carga_datos_prueba.png}{Carga de datos de prueba.}{fig:carga}
+\figuraevidencia[0.48]{../06_evidencias/22_validacion_titularidad_historica.png}{Validación de titularidad histórica.}{fig:validacion-titularidad}
+\figuraevidencia[0.44]{../06_evidencias/23_validacion_precio_historico.png}{Validación de precio histórico.}{fig:validacion-precio}
+\figuraevidencia[0.44]{../06_evidencias/24_validacion_vistas_control.png}{Validación de vistas de control sin inconsistencias.}{fig:vistas-control}
+\figuraevidencia[0.55]{../06_evidencias/25_prueba_rechazo_duplicado_vigente.png}{Prueba de rechazo de duplicado vigente.}{fig:rechazo-duplicado}
+
+\newpage
+
+\section{Fuentes del trabajo}
+
+En este informe, el término fuentes se refiere a los archivos, diagramas, scripts y evidencias generados durante el desarrollo del proyecto. Todas ellas pueden encontrarse en el repositorio online en \url{https://github.com/meta-mari/bd3-farmacias}.
+
+\small
+\begin{tabularx}{\textwidth}{P{0.32\textwidth}Y}
+  \toprule
+  \textbf{Categoría}           & \textbf{Archivo o evidencia}                                              \\
+  \midrule
+  Requisitos                   & \archivo{00_requisitos/01_analisis_requisitos.md}                         \\
+  Modelo Chen                  & \archivo{01_conceptual_chen/modelo_conceptual_chen_farmacias.drawio}      \\
+  Modelo Chen exportado        & \archivo{01_conceptual_chen/modelo_conceptual_chen_farmacias.png}         \\
+  Transformación lógica        & \archivo{02_transformacion_logica/01_transformacion_modelo_relacional.md} \\
+  Modelo Crow's Foot           & \archivo{03_crows_foot/01_ddl_importacion_erstudio_oracle11g.DM1}         \\
+  Modelo Crow's Foot exportado & \archivo{03_crows_foot/01_ddl_importacion_erstudio_oracle11g.jpg}         \\
+  Diagramas de estado          & \archivo{04_catalogos_historicos_estados/*.puml}                          \\
+  DDL y pruebas Oracle         & \archivo{05_oracle_ddl/*.sql}                                             \\
+  Evidencias                   & \archivo{06_evidencias/*.png} y \archivo{06_evidencias/*.txt}             \\
+  Diccionario y trazabilidad   & \archivo{07_documento_final/01_diccionario_datos_y_trazabilidad.md}       \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+\section{Conclusiones}
+
+El modelo resultante cumple los requerimientos del enunciado y mantiene una separación clara entre diseño conceptual, lógico y físico. El modelo Chen permitió representar las entidades y relaciones del dominio sin introducir decisiones físicas prematuras. La transformación relacional resolvió las relaciones muchos a muchos mediante tablas asociativas y materializó las relaciones históricas como tablas especializadas.
+
+La identificación de catálogos e históricos fue el eje del diseño. Los catálogos \textsc{Ciudad}, \textsc{Droga} y \textsc{Medicamento} permiten normalizar valores reutilizables. Los históricos \textsc{Historico\_Titularidad\_Farmacia} y \textsc{Historico\_Precio\_Medicamento} permiten conservar trazabilidad temporal sin perder la eficiencia de consultar el dato actual.
+
+El uso de procedimientos para registrar cambios históricos evita inconsistencias entre el dato vigente y la secuencia histórica. Las pruebas con datos demostraron que el esquema permite registrar cambios de titularidad y cambios de precio, consultar el estado actual, reconstruir la historia y rechazar registros vigentes duplicados.
+
+Finalmente, el diseño queda preparado para futuras extensiones, como estados administrativos explícitos para farmacias o medicamentos, auditoría completa de rectificaciones y validaciones transaccionales adicionales para evitar solapamientos temporales complejos.
+
+\section{Anexo: Scripts SQL}
+
+\begingroup
+\singlespacing
+\lstset{
+  language=SQL,
+  basicstyle=\scriptsize\ttfamily,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  xleftmargin=0.25em,
+  xrightmargin=0.25em,
+  captionpos=b
+}
+
+\subsection{Creación de schema/usuario}
+\lstinputlisting[]{../05_oracle_ddl/00_crear_schema_usuario_oracle19c.sql}
+
+\subsection{DDL físico Oracle 19c}
+\lstinputlisting[]{../05_oracle_ddl/01_schema_oracle19c_dbeaver.sql}
+
+\subsection{Procedimientos y vistas de control histórico}
+\lstinputlisting[]{../05_oracle_ddl/02_procedimientos_control_historico_dbeaver.sql}
+
+\newpage
+
+\subsection{Carga de datos de prueba}
+\lstinputlisting[]{../05_oracle_ddl/03_carga_datos_prueba.sql}
+
+\subsection{Validación de históricos}
+\lstinputlisting[]{../05_oracle_ddl/04_validacion_historicos.sql}
+
+\subsection{Prueba de rechazo de duplicado vigente}
+\lstinputlisting[]{../05_oracle_ddl/05_prueba_rechazo_duplicado_vigente.sql}
+
+\endgroup
+
+\end{document}
