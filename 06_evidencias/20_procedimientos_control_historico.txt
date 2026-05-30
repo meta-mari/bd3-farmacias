@@ -1,0 +1,24 @@
+=== PASO 10: PROCEDIMIENTOS Y VISTAS DE CONTROL HISTORICO ===
+
+Script ejecutado:
+-rw-r--r--. 1 metamari metamari 5.4K May 30 15:08 05_oracle_ddl/02_procedimientos_control_historico_dbeaver.sql
+
+Procedimientos definidos:
+16:CREATE OR REPLACE PROCEDURE registrar_titularidad_farmacia (
+73:CREATE OR REPLACE PROCEDURE registrar_precio_medicamento (
+
+Vistas definidas:
+134:CREATE OR REPLACE VIEW vw_medicamentos_sin_droga AS
+143:CREATE OR REPLACE VIEW vw_farmacias_sin_medicamento AS
+152:CREATE OR REPLACE VIEW vw_medicamentos_no_vendidos AS
+161:CREATE OR REPLACE VIEW vw_inconsistencia_titularidad AS
+173:CREATE OR REPLACE VIEW vw_inconsistencia_precio AS
+
+Evidencia visual generada:
+06_evidencias/19_procedimientos_vistas_control_historico.png
+
+Resultado esperado:
+Los objetos REGISTRAR_TITULARIDAD_FARMACIA, REGISTRAR_PRECIO_MEDICAMENTO y las vistas de validación deben aparecer con STATUS = VALID.
+
+Fecha:
+Sat 30 May 15:13:27 -04 2026
