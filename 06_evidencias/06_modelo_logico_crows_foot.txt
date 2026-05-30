@@ -1,0 +1,13 @@
+=== PASO 5: MODELO LOGICO CROW'S FOOT EN ER/STUDIO ===
+
+Archivos generados:
+total 228K
+-rw-r--r--. 1 metamari metamari 212K May 29 23:27 01_ddl_importacion_erstudio_oracle11g.jpg
+-rw-r--r--. 1 metamari metamari 5.5K May 29 23:08 01_ddl_importacion_erstudio_oracle11g.sql
+-rw-r--r--. 1 metamari metamari 4.9K May 29 22:56 02_relaciones_crows_foot.md
+
+Modelo lógico Crow's Foot exportado desde ER/Studio.
+Incluye tablas catálogo, maestras, asociativas e históricas.
+
+Fecha:
+Fri 29 May 23:29:26 -04 2026
