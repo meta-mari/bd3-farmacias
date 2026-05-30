@@ -1,0 +1,27 @@
+=== PASO 11: CARGA DE DATOS Y VALIDACION DE HISTORICOS ===
+
+Scripts generados:
+-rw-r--r--. 1 metamari metamari 7.5K May 30 15:18 05_oracle_ddl/03_carga_datos_prueba.sql
+-rw-r--r--. 1 metamari metamari 3.2K May 30 15:23 05_oracle_ddl/04_validacion_historicos.sql
+-rw-r--r--. 1 metamari metamari 578 May 30 15:33 05_oracle_ddl/05_prueba_rechazo_duplicado_vigente.sql
+
+Procedimientos utilizados:
+REGISTRAR_TITULARIDAD_FARMACIA
+REGISTRAR_PRECIO_MEDICAMENTO
+
+Validaciones esperadas:
+- Carga de datos sin errores.
+- Titularidad actual sincronizada con histórico vigente.
+- Precio actual sincronizado con histórico vigente.
+- Vistas de control con 0 inconsistencias.
+- Inserción duplicada vigente rechazada con ORA-00001.
+
+Evidencias visuales esperadas:
+06_evidencias/21_carga_datos_prueba.png
+06_evidencias/22_validacion_titularidad_historica.png
+06_evidencias/23_validacion_precio_historico.png
+06_evidencias/24_validacion_vistas_control.png
+06_evidencias/25_prueba_rechazo_duplicado_vigente.png
+
+Fecha:
+Sat 30 May 15:35:58 -04 2026
