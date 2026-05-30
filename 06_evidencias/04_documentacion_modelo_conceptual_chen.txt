@@ -1,0 +1,172 @@
+=== PASO 3: DOCUMENTACION DEL MODELO CONCEPTUAL CHEN ===
+
+Archivo generado:
+-rw-r--r--. 1 metamari metamari 9.5K May 29 21:55 01_conceptual_chen/01_documentacion_modelo_conceptual_chen.md
+
+=== SECCIONES DEL DOCUMENTO ===
+1:# Documentación del modelo conceptual Chen
+2:## Sistema de registro de farmacias
+4:## 1. Archivo del modelo conceptual
+15:## 2. Criterios de notación Chen utilizados
+33:## 3. Entidades del modelo conceptual
+35:### 3.1. CIUDAD
+57:### 3.2. FARMACIA
+80:### 3.3. PROPIETARIO
+105:### 3.4. MEDICAMENTO
+125:### 3.5. DROGA
+144:## 4. Relaciones del modelo conceptual
+146:### 4.1. SE_UBICA_EN
+171:### 4.2. TIENE_PROPIETARIO_ACTUAL
+196:### 4.3. TUVO_PROPIETARIO
+226:### 4.4. VENDE
+259:### 4.5. HISTORIZA_PRECIO
+290:### 4.6. SE_COMPONE_DE
+319:### 4.7. COMPLEMENTA
+352:## 5. Catálogos en el modelo conceptual
+360:## 6. Históricos en el modelo conceptual
+369:## 7. Entidades débiles
+382:## 8. Generalización y especialización
+390:## 9. Restricciones conceptuales relevantes
+412:## 10. Preparación para el diseño lógico
+
+=== EXTRACTO INICIAL ===
+# Documentación del modelo conceptual Chen
+## Sistema de registro de farmacias
+
+## 1. Archivo del modelo conceptual
+
+El modelo conceptual ER en notación Chen se encuentra en:
+
+01_conceptual_chen/modelo_conceptual_chen_farmacias.drawio
+
+La evidencia visual exportada se encuentra en:
+
+01_conceptual_chen/modelo_conceptual_chen_farmacias.png
+01_conceptual_chen/modelo_conceptual_chen_farmacias.pdf
+
+## 2. Criterios de notación Chen utilizados
+
+El diagrama utiliza las siguientes convenciones visuales:
+
+| Elemento conceptual | Representación Chen |
+|---|---|
+| Entidad fuerte | Rectángulo |
+| Relación | Rombo |
+| Atributo | Elipse |
+| Atributo compuesto | Elipse principal conectada a subatributos |
+| Identificador | Atributo subrayado |
+| Relación recursiva | Rombo conectado dos veces a la misma entidad, indicando roles |
+| Participación total | Línea doble entre entidad y relación |
+| Participación parcial | Línea simple entre entidad y relación |
+| Cardinalidad | Notación min,max junto al conector |
+
+No se utilizan entidades débiles porque ninguna entidad del enunciado depende de otra para obtener su identidad conceptual.
+
+## 3. Entidades del modelo conceptual
+
+### 3.1. CIUDAD
+
+Tipo:
+
+- Entidad fuerte.
+- Catálogo geográfico.
+
+Atributos:
+
+- nombre_ciudad.
+- provincia.
+- cantidad_habitantes.
+- superficie.
+
+Identificador conceptual:
+
+- nombre_ciudad + provincia.
+
+Justificación:
+
+Una ciudad se identifica por su nombre y provincia. Se modela como catálogo porque es una entidad de referencia para ubicar farmacias y evitar repetición textual inconsistente.
+
+### 3.2. FARMACIA
+
+Tipo:
+
+- Entidad fuerte.
+- Entidad maestra principal.
+
+Atributos:
+
+- nombre_farmacia.
+- domicilio_farmacia:
+  - calle.
+  - numero.
+  - codigo_postal.
+
+Identificador conceptual:
+
+- nombre_farmacia.
+
+Justificación:
+
+El enunciado indica que el nombre de la farmacia es único en todo el sistema. La farmacia es una entidad principal porque participa en ubicación, propiedad, venta de medicamentos, titularidad histórica y precio histórico.
+
+### 3.3. PROPIETARIO
+
+Tipo:
+
+- Entidad fuerte.
+- Entidad maestra.
+
+Atributos:
+
+- dni.
+- nombre_propietario.
+- domicilio_propietario:
+  - calle.
+  - numero.
+  - codigo_postal.
+  - ciudad_domicilio.
+
+Identificador conceptual:
+
+- dni.
+
+Justificación:
+
+El DNI identifica de forma única al propietario. Se mantiene como entidad independiente porque tiene identidad propia y participa tanto en la relación de propietario actual como en el histórico de titularidad.
+
+### 3.4. MEDICAMENTO
+
+Tipo:
+
+- Entidad fuerte.
+- Catálogo maestro operativo.
+
+Atributos:
+
+- id_medicamento.
+- nombre_comercial.
+
+Identificador conceptual:
+
+- id_medicamento.
+
+Justificación:
+
+El medicamento tiene identificador único, se vende en varias farmacias, se compone de drogas y participa en una relación recursiva de complementariedad.
+
+### 3.5. DROGA
+
+Tipo:
+
+- Entidad fuerte.
+- Catálogo farmacológico.
+
+Atributos:
+
+- nombre_droga.
+
+Identificador conceptual:
+
+- nombre_droga.
+
+Justificación:
