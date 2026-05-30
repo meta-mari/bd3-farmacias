@@ -1,0 +1,156 @@
+=== PASO 2: ANALISIS DE REQUISITOS ===
+
+Archivo generado:
+-rw-r--r--. 1 metamari metamari 13K May 29 21:52 00_requisitos/01_analisis_requisitos.md
+
+=== PRIMERAS LINEAS ===
+# Análisis de requisitos
+## Sistema de registro de farmacias
+
+## 1. Objetivo del sistema
+
+Diseñar una base de datos para registrar farmacias ubicadas en ciudades del país, sus propietarios, los medicamentos que venden, las drogas que componen dichos medicamentos, los precios de venta por farmacia y las relaciones de complementariedad entre medicamentos.
+
+El diseño debe incluir:
+
+- Modelo conceptual ER en notación Chen.
+- Transformación a modelo relacional.
+- Modelo lógico en notación Crow's Foot.
+- Cardinalidades.
+- Valores opcionales y requeridos.
+- Tipos de datos usando estándar SQL.
+- Identificación de catálogos.
+- Identificación de históricos.
+- Diagramas de estado para los elementos que correspondan.
+
+## 2. Alcance del análisis
+
+Este documento pertenece a la etapa conceptual y de análisis de requisitos.
+
+Por tanto, en este documento:
+
+- No se definen tablas físicas.
+- No se definen claves foráneas.
+- No se definen tipos SQL.
+- No se definen índices.
+- No se definen restricciones propias de Oracle.
+- No se resuelven todavía las relaciones M:N como tablas intermedias.
+
+El modelo conceptual aceptado está en:
+
+01_conceptual_chen/modelo_conceptual_chen_farmacias.drawio
+
+## 3. Entidades conceptuales identificadas
+
+### 3.1. CIUDAD
+
+Representa una ciudad del país.
+
+Atributos conceptuales:
+
+- nombre_ciudad.
+- provincia.
+- cantidad_habitantes.
+- superficie.
+
+Identificación conceptual:
+
+- Una ciudad se identifica por la combinación de nombre_ciudad y provincia.
+
+Clasificación:
+
+- Catálogo geográfico.
+
+Justificación:
+
+- El enunciado indica que cada ciudad se identifica con el nombre y la provincia.
+- La ciudad es referenciada por las farmacias.
+- Es un dato de referencia que evita repetir texto libre de ciudad y provincia.
+
+### 3.2. FARMACIA
+
+Representa una farmacia registrada en el sistema.
+
+Atributos conceptuales:
+
+- nombre_farmacia.
+- domicilio_farmacia, compuesto por:
+  - calle.
+  - numero.
+  - codigo_postal.
+
+Identificación conceptual:
+
+- nombre_farmacia es único en todo el sistema.
+
+Clasificación:
+
+- Entidad maestra del sistema.
+
+Justificación:
+
+- Cada farmacia es una unidad concreta registrada.
+- Se ubica en una ciudad.
+- Puede tener propietario actual.
+- Vende medicamentos.
+- Participa en históricos de precio y titularidad.
+
+### 3.3. PROPIETARIO
+
+Representa a la persona propietaria de una farmacia.
+
+Atributos conceptuales:
+
+- dni.
+- nombre_propietario.
+- domicilio_propietario, compuesto por:
+  - calle.
+  - numero.
+  - codigo_postal.
+  - ciudad_domicilio.
+
+Identificación conceptual:
+
+- dni es único.
+
+Clasificación:
+
+- Entidad maestra.
+
+Justificación:
+
+- El propietario tiene identidad propia mediante DNI.
+- Una farmacia puede no tener propietario.
+- Cada propietario tiene solamente una farmacia actual.
+- El propietario puede aparecer en el histórico de titularidad de farmacias.
+
+
+=== SECCIONES ===
+1:# Análisis de requisitos
+2:## Sistema de registro de farmacias
+4:## 1. Objetivo del sistema
+20:## 2. Alcance del análisis
+37:## 3. Entidades conceptuales identificadas
+39:### 3.1. CIUDAD
+64:### 3.2. FARMACIA
+92:### 3.3. PROPIETARIO
+121:### 3.4. MEDICAMENTO
+143:### 3.5. DROGA
+165:## 4. Relaciones conceptuales identificadas
+167:### 4.1. SE_UBICA_EN
+194:### 4.2. TIENE_PROPIETARIO_ACTUAL
+222:### 4.3. TUVO_PROPIETARIO
+255:### 4.4. VENDE
+291:### 4.5. HISTORIZA_PRECIO
+324:### 4.6. SE_COMPONE_DE
+355:### 4.7. COMPLEMENTA
+390:## 5. Catálogos identificados
+392:### 5.1. CIUDAD
+404:### 5.2. DROGA
+416:### 5.3. MEDICAMENTO
+428:## 6. Históricos identificados
+430:### 6.1. Histórico de titularidad
+450:### 6.2. Histórico de precios
+471:## 7. Reglas de negocio
+523:## 8. Supuestos controlados
+541:## 9. Elementos que se resolverán en el modelo lógico
