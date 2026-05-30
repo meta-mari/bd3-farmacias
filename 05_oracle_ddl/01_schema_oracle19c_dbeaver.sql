@@ -1,32 +1,11 @@
 -- ============================================================
 -- Sistema de registro de farmacias
 -- Diseño físico Oracle 19c
+-- Schema objetivo: FARMACIAS_BD3
+-- Compatible con DBeaver
 -- ============================================================
 
--- ============================================================
--- Limpieza controlada para ejecución repetida en ambiente académico
--- ============================================================
-
-BEGIN
-   FOR t IN (
-      SELECT table_name
-      FROM user_tables
-      WHERE table_name IN (
-         'HISTORICO_PRECIO_MEDICAMENTO',
-         'HISTORICO_TITULARIDAD_FARMACIA',
-         'FARMACIA_MEDICAMENTO',
-         'MEDICAMENTO_DROGA',
-         'FARMACIA',
-         'PROPIETARIO',
-         'MEDICAMENTO',
-         'DROGA',
-         'CIUDAD'
-      )
-   ) LOOP
-      EXECUTE IMMEDIATE 'DROP TABLE ' || t.table_name || ' CASCADE CONSTRAINTS PURGE';
-   END LOOP;
-END;
-/
+SELECT USER AS usuario_actual FROM dual;
 
 -- ============================================================
 -- CATÁLOGOS
@@ -200,20 +179,19 @@ CREATE INDEX ix_hp_fm
 
 -- ============================================================
 -- REGLAS DE VIGENCIA
--- Oracle permite múltiples NULL en UNIQUE.
--- Por eso se usan índices únicos basados en función para permitir
--- como máximo un registro vigente por entidad/par.
+-- Máximo un registro vigente por farmacia o por par farmacia-medicamento.
+-- Se usan índices únicos basados en función con DECODE.
 -- ============================================================
 
 CREATE UNIQUE INDEX ux_ht_una_titularidad_vigente
     ON historico_titularidad_farmacia (
-        CASE WHEN fecha_fin_titularidad IS NULL THEN id_farmacia END
+        DECODE(fecha_fin_titularidad, NULL, id_farmacia, NULL)
     );
 
 CREATE UNIQUE INDEX ux_hp_un_precio_vigente
     ON historico_precio_medicamento (
-        CASE WHEN fecha_fin_vigencia IS NULL THEN id_farmacia END,
-        CASE WHEN fecha_fin_vigencia IS NULL THEN id_medicamento END
+        DECODE(fecha_fin_vigencia, NULL, id_farmacia, NULL),
+        DECODE(fecha_fin_vigencia, NULL, id_medicamento, NULL)
     );
 
 -- ============================================================
@@ -235,21 +213,4 @@ COMMENT ON COLUMN farmacia_medicamento.precio_actual IS 'Precio actual del medic
 COMMENT ON COLUMN historico_titularidad_farmacia.fecha_fin_titularidad IS 'NULL indica titularidad vigente.';
 COMMENT ON COLUMN historico_precio_medicamento.fecha_fin_vigencia IS 'NULL indica precio vigente.';
 
--- ============================================================
--- VALIDACIÓN RÁPIDA DE OBJETOS
--- ============================================================
-
-SELECT object_type, object_name, status
-FROM user_objects
-WHERE object_name IN (
-    'CIUDAD',
-    'DROGA',
-    'MEDICAMENTO',
-    'PROPIETARIO',
-    'FARMACIA',
-    'MEDICAMENTO_DROGA',
-    'FARMACIA_MEDICAMENTO',
-    'HISTORICO_TITULARIDAD_FARMACIA',
-    'HISTORICO_PRECIO_MEDICAMENTO'
-)
-ORDER BY object_type, object_name;
+COMMIT;

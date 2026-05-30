@@ -1,0 +1,69 @@
+=== PASO 9: CREACION FISICA DEL MODELO ORACLE 19C ===
+
+Script ejecutado:
+-rw-r--r--. 1 metamari metamari 8.8K May 30 14:42 05_oracle_ddl/01_schema_oracle19c_dbeaver.sql
+
+Tablas creadas en el script:
+14:CREATE TABLE ciudad (
+27:CREATE TABLE droga (
+35:CREATE TABLE medicamento (
+53:CREATE TABLE propietario (
+68:CREATE TABLE farmacia (
+90:CREATE TABLE medicamento_droga (
+101:CREATE TABLE farmacia_medicamento (
+118:CREATE TABLE historico_titularidad_farmacia (
+138:CREATE TABLE historico_precio_medicamento (
+
+Restricciones declaradas:
+21:    CONSTRAINT pk_ciudad PRIMARY KEY (id_ciudad),
+22:    CONSTRAINT uq_ciudad_nombre_prov UNIQUE (nombre_ciudad, provincia),
+23:    CONSTRAINT ck_ciudad_habitantes CHECK (cantidad_habitantes >= 0),
+24:    CONSTRAINT ck_ciudad_superficie CHECK (superficie > 0)
+31:    CONSTRAINT pk_droga PRIMARY KEY (id_droga),
+32:    CONSTRAINT uq_droga_nombre UNIQUE (nombre_droga)
+40:    CONSTRAINT pk_medicamento PRIMARY KEY (id_medicamento),
+41:    CONSTRAINT fk_med_complementador FOREIGN KEY (id_medicamento_complementador)
+43:    CONSTRAINT ck_med_no_autocomp CHECK (
+62:    CONSTRAINT pk_propietario PRIMARY KEY (id_propietario),
+63:    CONSTRAINT uq_propietario_dni UNIQUE (dni),
+64:    CONSTRAINT fk_prop_ciudad_dom FOREIGN KEY (id_ciudad_domicilio)
+77:    CONSTRAINT pk_farmacia PRIMARY KEY (id_farmacia),
+78:    CONSTRAINT uq_farmacia_nombre UNIQUE (nombre_farmacia),
+79:    CONSTRAINT uq_farmacia_prop_actual UNIQUE (id_propietario_actual),
+80:    CONSTRAINT fk_farmacia_ciudad FOREIGN KEY (id_ciudad)
+82:    CONSTRAINT fk_farmacia_prop_actual FOREIGN KEY (id_propietario_actual)
+94:    CONSTRAINT pk_medicamento_droga PRIMARY KEY (id_medicamento, id_droga),
+95:    CONSTRAINT fk_md_medicamento FOREIGN KEY (id_medicamento)
+97:    CONSTRAINT fk_md_droga FOREIGN KEY (id_droga)
+106:    CONSTRAINT pk_farmacia_medicamento PRIMARY KEY (id_farmacia, id_medicamento),
+107:    CONSTRAINT fk_fm_farmacia FOREIGN KEY (id_farmacia)
+109:    CONSTRAINT fk_fm_medicamento FOREIGN KEY (id_medicamento)
+111:    CONSTRAINT ck_fm_precio_actual CHECK (precio_actual > 0)
+126:    CONSTRAINT pk_hist_titularidad PRIMARY KEY (id_hist_titularidad),
+127:    CONSTRAINT fk_ht_farmacia FOREIGN KEY (id_farmacia)
+129:    CONSTRAINT fk_ht_propietario FOREIGN KEY (id_propietario)
+131:    CONSTRAINT uq_ht_farmacia_inicio UNIQUE (id_farmacia, fecha_inicio_titularidad),
+132:    CONSTRAINT ck_ht_fechas CHECK (
+147:    CONSTRAINT pk_hist_precio PRIMARY KEY (id_hist_precio),
+148:    CONSTRAINT fk_hp_farmacia_medicamento FOREIGN KEY (id_farmacia, id_medicamento)
+150:    CONSTRAINT uq_hp_fm_inicio UNIQUE (id_farmacia, id_medicamento, fecha_inicio_vigencia),
+151:    CONSTRAINT ck_hp_precio CHECK (precio > 0),
+152:    CONSTRAINT ck_hp_fechas CHECK (
+
+Indices declarados:
+162:CREATE INDEX ix_farmacia_ciudad
+165:CREATE INDEX ix_propietario_ciudad_dom
+168:CREATE INDEX ix_fm_medicamento
+171:CREATE INDEX ix_md_droga
+174:CREATE INDEX ix_ht_propietario
+177:CREATE INDEX ix_hp_fm
+186:CREATE UNIQUE INDEX ux_ht_una_titularidad_vigente
+191:CREATE UNIQUE INDEX ux_hp_un_precio_vigente
+
+Evidencias visuales esperadas:
+06_evidencias/15_ejecucion_ddl_oracle19c.png
+06_evidencias/16_validacion_tablas_oracle19c.png
+06_evidencias/17_validacion_restricciones_indices_oracle19c.png
+
+Fecha:
+Sat 30 May 14:53:28 -04 2026
